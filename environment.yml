@@ -1,0 +1,17 @@
+name: sc-cop
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - numpy
+  - pyyaml
+  - matplotlib
+  - pandas
+  - tqdm
+  - sumo
+  - pip
+  - pip:
+      - torch>=2.1
+      - gymnasium>=0.29
+      - traci>=1.18
+      - sumolib>=1.18

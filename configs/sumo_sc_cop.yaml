@@ -1,0 +1,67 @@
+seed: 42
+env: sumo
+algorithm: sc_cop
+device: auto
+log_dir: runs/sumo_sc_cop
+total_steps: 1000000
+rollout_steps: 4096
+eval_interval: 25000
+save_interval: 50000
+num_eval_episodes: 50
+
+env_config:
+  sumo_cfg: sumo/generated/ramp_merge.sumocfg
+  gui: false
+  build_if_missing: true
+  max_episode_steps: 600
+  dt: 0.2
+  target_speed: 30.0
+  merge_start: 800.0
+  merge_end: 1200.0
+  road_end: 2000.0
+  action_low: [-5.0, -0.5]
+  action_high: [5.0, 0.5]
+  safety_cost_limit: 0.2
+  include_collision_penalty: false
+  collision_reward_penalty: 10.0
+  reward_weights:
+    speed: 1.0
+    smooth: 0.03
+    success: 15.0
+    exist: 0.01
+
+model:
+  obs_dim: 14
+  action_dim: 2
+  hidden_dim: 128
+  alpha_min: 1.001
+  alpha_max: 50.0
+  beta_min: 1.001
+  beta_max: 50.0
+
+ppo:
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_coef: 0.2
+  update_epochs: 4
+  minibatch_size: 64
+  entropy_coef: 0.001
+  value_coef: 0.5
+  cost_value_coef: 0.5
+  max_grad_norm: 0.5
+  target_kl: 0.03
+  normalize_advantages: true
+  normalize_cost_advantages: true
+
+optimizer:
+  actor_lr: 0.0001
+  critic_lr: 0.0003
+  beta1: 0.9
+  beta2: 0.999
+
+lagrangian:
+  enabled: true
+  init_lambda: 2.0
+  lr: 0.01
+  safety_cost_limit: 0.2
+  max_lambda: 20.0
